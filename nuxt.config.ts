@@ -2,19 +2,7 @@
 export default defineNuxtConfig({
 	compatibilityDate: "2024-11-01",
 	devtools: { enabled: true },
-	modules: [
-		"@nuxtjs/tailwindcss",
-		"@nuxtjs/color-mode",
-		"@pinia/nuxt",
-		"nuxt-swiper",
-		"@nuxt/fonts",
-		"dayjs-nuxt",
-		"@vee-validate/nuxt",
-		"@nuxtjs/sitemap",
-		"@nuxtjs/robots",
-		"shadcn-nuxt",
-		"motion-v/nuxt",
-	],
+	modules: ["nitro-cloudflare-dev"],
 	shadcn: {
 		/**
 		 * Prefix for all the imported component
@@ -50,8 +38,14 @@ export default defineNuxtConfig({
 		},
 	},
 	nitro: {
-		compressPublicAssets: true,
-	},
+        compressPublicAssets: true,
+        preset: "cloudflare_module",
+
+        cloudflare: {
+            deployConfig: true,
+            nodeCompat: true
+        }
+    },
 	dayjs: {
 		locales: ["en"],
 		plugins: ["relativeTime", "timezone"],
