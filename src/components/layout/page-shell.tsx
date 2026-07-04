@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { Container } from "@/components/ui/container";
+
 export function PageShell({
   title,
   description,
@@ -10,21 +12,20 @@ export function PageShell({
   children?: ReactNode;
 }) {
   return (
-    <main
-      style={{
-        maxWidth: 1120,
-        margin: "0 auto",
-        padding: "48px 24px 64px",
-      }}
-    >
-      <section style={{ display: "grid", gap: 16, marginBottom: 40 }}>
-        <p style={{ margin: 0, textTransform: "uppercase", letterSpacing: "0.12em", fontSize: 12 }}>
-          Scholarly Impact Consulting Co.
-        </p>
-        <h1 style={{ margin: 0, fontSize: "clamp(2.5rem, 6vw, 4.75rem)", lineHeight: 1 }}>
-          {title}
-        </h1>
-        <p style={{ margin: 0, fontSize: 18, maxWidth: 760 }}>{description}</p>
+    <main>
+      <section className="py-16 md:py-20">
+        <Container>
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-brass">
+            Scholarly Impact Consulting Co.
+          </p>
+          <h1
+            className="mt-4 max-w-4xl font-display text-4xl font-medium leading-[1.05] md:text-6xl"
+            style={{ textWrap: "balance" }}
+          >
+            {title}
+          </h1>
+          <p className="mt-6 max-w-[58ch] text-lg text-ink-soft">{description}</p>
+        </Container>
       </section>
       {children}
     </main>

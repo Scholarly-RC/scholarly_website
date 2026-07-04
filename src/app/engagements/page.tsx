@@ -1,4 +1,6 @@
 import { PageShell } from "@/components/layout/page-shell";
+import { Card } from "@/components/ui/card";
+import { Section, SectionHead } from "@/components/ui/section";
 import { engagementsPage } from "@/content/engagements";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -7,40 +9,24 @@ export const metadata = buildMetadata(engagementsPage.seo.title, engagementsPage
 export default function EngagementsPage() {
   return (
     <PageShell title={engagementsPage.hero.title} description={engagementsPage.hero.description}>
-      <section style={{ display: "grid", gap: 16 }}>
+      <Section>
         {engagementsPage.sectionTitle ? (
-          <h2 style={{ margin: 0, fontSize: 32 }}>{engagementsPage.sectionTitle}</h2>
+          <SectionHead eyebrow="Selected Work" title={engagementsPage.sectionTitle} />
         ) : null}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-            gap: 18,
-          }}
-        >
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {engagementsPage.engagements.map((engagement) => (
-            <article
-              key={engagement.client}
-              style={{
-                padding: 22,
-                borderRadius: 24,
-                border: "1px solid var(--border)",
-                background: "var(--surface)",
-                display: "grid",
-                gap: 10,
-              }}
-            >
-              <h3 style={{ margin: 0, fontSize: 24 }}>{engagement.client}</h3>
-              <p style={{ margin: 0 }}>{engagement.summary}</p>
-              <span style={{ fontSize: 14, opacity: 0.75 }}>
+            <Card key={engagement.client}>
+              <h3 className="font-display text-lg font-semibold">{engagement.client}</h3>
+              <p className="mt-2 text-[14.5px] text-ink-soft">{engagement.summary}</p>
+              <span className="mt-4 block font-mono text-xs uppercase tracking-wide text-ink-soft/70">
                 {engagement.images?.length
                   ? `${engagement.images.length} image slots reserved`
                   : "Photos to be added later"}
               </span>
-            </article>
+            </Card>
           ))}
         </div>
-      </section>
+      </Section>
     </PageShell>
   );
 }

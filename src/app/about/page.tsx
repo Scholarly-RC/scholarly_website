@@ -1,4 +1,6 @@
 import { PageShell } from "@/components/layout/page-shell";
+import { Card } from "@/components/ui/card";
+import { Section, SectionHead } from "@/components/ui/section";
 import { aboutPage } from "@/content/about";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -7,96 +9,59 @@ export const metadata = buildMetadata(aboutPage.seo.title, aboutPage.seo.descrip
 export default function AboutPage() {
   return (
     <PageShell title={aboutPage.hero.title} description={aboutPage.hero.description}>
-      <section style={{ display: "grid", gap: 36 }}>
-        <section
-          style={{
-            display: "grid",
-            gap: 16,
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            alignItems: "start",
-          }}
-        >
-          <div style={{ display: "grid", gap: 8 }}>
-            <p
-              style={{
-                margin: 0,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                fontSize: 12,
-              }}
-            >
+      <Section>
+        <div className="grid gap-10 md:grid-cols-[0.9fr_1.6fr]">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-brass">
               {aboutPage.founder.role}
             </p>
-            <h2 style={{ margin: 0, fontSize: 32 }}>{aboutPage.founder.name}</h2>
+            <h2 className="mt-2 font-display text-3xl font-medium">{aboutPage.founder.name}</h2>
           </div>
-          <div style={{ display: "grid", gap: 14 }}>
+          <div className="grid gap-4 text-ink-soft">
             {aboutPage.founder.bio.map((paragraph) => (
-              <p key={paragraph} style={{ margin: 0 }}>
-                {paragraph}
-              </p>
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </section>
-        <section style={{ display: "grid", gap: 16 }}>
-          <h2 style={{ margin: 0, fontSize: 32 }}>{aboutPage.team.title}</h2>
-          {aboutPage.team.description ? (
-            <p style={{ margin: 0 }}>{aboutPage.team.description}</p>
-          ) : null}
-          <div style={{ display: "grid", gap: 8 }}>
+        </div>
+      </Section>
+
+      <Section tone="raised">
+        <SectionHead
+          eyebrow="Our Team"
+          title={aboutPage.team.title}
+          lede={aboutPage.team.description}
+        />
+        {aboutPage.team.foundersSectionTitle || aboutPage.team.membersSectionTitle ? (
+          <div className="mb-8 flex flex-wrap gap-8 border-b border-line pb-6 text-sm">
             {aboutPage.team.foundersSectionTitle ? (
-              <h3 style={{ margin: 0, fontSize: 20 }}>{aboutPage.team.foundersSectionTitle}</h3>
+              <span className="font-semibold text-ink">{aboutPage.team.foundersSectionTitle}</span>
             ) : null}
             {aboutPage.team.membersSectionTitle ? (
-              <p style={{ margin: 0, opacity: 0.8 }}>{aboutPage.team.membersSectionTitle}</p>
+              <span className="text-ink-soft">{aboutPage.team.membersSectionTitle}</span>
             ) : null}
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: 18,
-            }}
-          >
-            {aboutPage.team.members.map((member) => (
-              <article
-                key={`${member.name}-${member.role}`}
-                style={{
-                  padding: 20,
-                  borderRadius: 24,
-                  border: "1px solid var(--border)",
-                  background: "var(--surface)",
-                  display: "grid",
-                  gap: 8,
-                }}
-              >
-                <h3 style={{ margin: 0, fontSize: 22 }}>{member.name}</h3>
-                <p style={{ margin: 0 }}>{member.role}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section style={{ display: "grid", gap: 16 }}>
-          <h2 style={{ margin: 0, fontSize: 32 }}>{aboutPage.faq.title}</h2>
-          <div style={{ display: "grid", gap: 14 }}>
-            {aboutPage.faq.items.map((item) => (
-              <article
-                key={item.question}
-                style={{
-                  padding: 20,
-                  borderRadius: 20,
-                  background: "#fffaf2",
-                  border: "1px solid var(--border)",
-                  display: "grid",
-                  gap: 8,
-                }}
-              >
-                <h3 style={{ margin: 0, fontSize: 20 }}>{item.question}</h3>
-                <p style={{ margin: 0 }}>{item.answer}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      </section>
+        ) : null}
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {aboutPage.team.members.map((member) => (
+            <Card key={`${member.name}-${member.role}`}>
+              <h3 className="font-display text-lg font-semibold">{member.name}</h3>
+              <p className="mt-1.5 text-sm text-ink-soft">{member.role}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHead eyebrow="FAQ" title={aboutPage.faq.title} />
+        <div className="grid gap-4">
+          {aboutPage.faq.items.map((item) => (
+            <Card key={item.question} raised>
+              <h3 className="font-display text-lg font-semibold">{item.question}</h3>
+              <p className="mt-2 text-[14.5px] text-ink-soft">{item.answer}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
     </PageShell>
   );
 }

@@ -1,4 +1,6 @@
 import { PageShell } from "@/components/layout/page-shell";
+import { Card } from "@/components/ui/card";
+import { Section, SectionHead } from "@/components/ui/section";
 import { careersPage } from "@/content/careers";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -7,96 +9,62 @@ export const metadata = buildMetadata(careersPage.seo.title, careersPage.seo.des
 export default function CareersPage() {
   return (
     <PageShell title={careersPage.hero.title} description={careersPage.hero.description}>
-      <section style={{ display: "grid", gap: 36 }}>
-        {careersPage.perksSection ? (
-          <section style={{ display: "grid", gap: 16 }}>
-            <h2 style={{ margin: 0, fontSize: 32 }}>{careersPage.perksSection.title}</h2>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                gap: 18,
-              }}
-            >
-              {careersPage.perks.map((perk) => (
-                <article
-                  key={perk.title}
-                  style={{
-                    padding: 20,
-                    borderRadius: 24,
-                    border: "1px solid var(--border)",
-                    background: "var(--surface)",
-                    display: "grid",
-                    gap: 10,
-                  }}
-                >
-                  {perk.icon ? <span>{perk.icon}</span> : null}
-                  <h3 style={{ margin: 0, fontSize: 22 }}>{perk.title}</h3>
-                  <p style={{ margin: 0 }}>{perk.description}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        ) : null}
-        <section style={{ display: "grid", gap: 16 }}>
-          <h2 style={{ margin: 0, fontSize: 32 }}>Role Snapshot</h2>
-          <div style={{ display: "grid", gap: 18 }}>
-            {careersPage.openings.map((opening) => (
-              <article
-                key={opening.title}
-                style={{
-                  padding: 22,
-                  borderRadius: 24,
-                  border: "1px solid var(--border)",
-                  background: "var(--surface)",
-                }}
-              >
-                <h3 style={{ marginTop: 0, marginBottom: 8, fontSize: 24 }}>{opening.title}</h3>
-                <p style={{ margin: 0 }}>{opening.summary}</p>
-              </article>
+      {careersPage.perksSection ? (
+        <Section>
+          <SectionHead eyebrow="Why Scholarly" title={careersPage.perksSection.title} />
+          <div className="grid gap-5 md:grid-cols-3">
+            {careersPage.perks.map((perk) => (
+              <Card key={perk.title}>
+                <h3 className="font-display text-lg font-semibold">{perk.title}</h3>
+                <p className="mt-2 text-[14.5px] text-ink-soft">{perk.description}</p>
+              </Card>
             ))}
           </div>
-        </section>
-        {careersPage.openingsSection ? (
-          <section style={{ display: "grid", gap: 16 }}>
-            <h2 style={{ margin: 0, fontSize: 32 }}>{careersPage.openingsSection.title}</h2>
-            <p style={{ margin: 0, maxWidth: 760 }}>{careersPage.openingsSection.description}</p>
-            <div style={{ display: "grid", gap: 18 }}>
-              {careersPage.openingsSection.items.map((item) => (
-                <article
-                  key={item.title}
-                  style={{
-                    padding: 22,
-                    borderRadius: 24,
-                    border: "1px solid var(--border)",
-                    background: "#fffaf2",
-                    display: "grid",
-                    gap: 10,
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      gap: 12,
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    <h3 style={{ margin: 0, fontSize: 24 }}>{item.title}</h3>
-                    <span>{item.postedRelative}</span>
-                  </div>
-                  <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8 }}>
-                    {item.qualifications.map((qualification) => (
-                      <li key={qualification}>{qualification}</li>
-                    ))}
-                  </ul>
-                  <p style={{ margin: 0, fontWeight: 600 }}>{item.instruction}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        ) : null}
-      </section>
+        </Section>
+      ) : null}
+
+      <Section tone="raised">
+        <SectionHead eyebrow="Roles" title="Role Snapshot" />
+        <div className="grid gap-4">
+          {careersPage.openings.map((opening) => (
+            <Card key={opening.title}>
+              <h3 className="font-display text-lg font-semibold">{opening.title}</h3>
+              <p className="mt-1.5 text-[14.5px] text-ink-soft">{opening.summary}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {careersPage.openingsSection ? (
+        <Section>
+          <SectionHead
+            eyebrow="Apply"
+            title={careersPage.openingsSection.title}
+            lede={careersPage.openingsSection.description}
+          />
+          <div className="grid gap-5">
+            {careersPage.openingsSection.items.map((item) => (
+              <Card key={item.title}>
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <h3 className="font-display text-lg font-semibold">{item.title}</h3>
+                  <span className="font-mono text-xs uppercase tracking-wide text-ink-soft">
+                    {item.postedRelative}
+                  </span>
+                </div>
+                <ul className="mt-3 grid gap-2 text-[14.5px] text-ink-soft">
+                  {item.qualifications.map((qualification) => (
+                    <li key={qualification} className="flex gap-2">
+                      <span className="text-brass">—</span>
+                      {qualification}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 font-semibold text-ink">{item.instruction}</p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+      ) : null}
     </PageShell>
   );
 }
