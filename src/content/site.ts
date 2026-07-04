@@ -14,10 +14,7 @@ export const site = {
   footer: {
     description:
       "Scholarly Impact Consulting Co. helps organizations make better decisions through disciplined analysis, practical strategy, and implementation support.",
-    descriptions: [
-      "We work with leaders, institutions, and growing teams that need structured thinking for complex problems.",
-      "Our work combines research, operations, planning, and advisory support to move initiatives from idea to execution.",
-    ],
+    descriptions: [],
     addressTitle: "Address",
     address: ["Metro Manila, Philippines"],
     contactTitle: "Contact Info",
@@ -29,7 +26,7 @@ export const site = {
     title: "Contact Us",
     description:
       "Tell us about your organization, your current challenge, and the kind of support you need. We will follow up with a practical next step.",
-    ctaLabel: "Start a Conversation",
+    ctaLabel: "Send Us a Message",
   },
   seo: {
     defaultTitle: "Scholarly Impact Consulting Co.",

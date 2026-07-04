@@ -66,23 +66,21 @@ export function SectionHead({
   tone?: "default" | "forest";
 }) {
   return (
-    <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
-      <div>
-        {eyebrow ? <Eyebrow tone={tone}>{eyebrow}</Eyebrow> : null}
-        <h2
-          className={cn(
-            "mt-2 font-display text-3xl font-medium md:text-4xl",
-            tone === "forest" ? "text-on-forest" : "text-ink",
-          )}
-          style={{ textWrap: "balance" }}
-        >
-          {title}
-        </h2>
-      </div>
+    <div className="mb-12">
+      {eyebrow ? <Eyebrow tone={tone}>{eyebrow}</Eyebrow> : null}
+      <h2
+        className={cn(
+          "mt-2 max-w-2xl font-display text-3xl font-medium md:text-4xl",
+          tone === "forest" ? "text-on-forest" : "text-ink",
+        )}
+        style={{ textWrap: "balance" }}
+      >
+        {title}
+      </h2>
       {lede ? (
         <p
           className={cn(
-            "max-w-md pb-1 text-[15.5px]",
+            "mt-4 max-w-xl text-[15.5px]",
             tone === "forest" ? "text-on-forest-soft" : "text-ink-soft",
           )}
         >

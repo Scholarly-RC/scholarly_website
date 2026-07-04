@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { site } from "@/content/site";
@@ -8,14 +9,14 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-[1180px] px-6 py-14 md:px-8 md:py-16">
         <div className="grid gap-10 border-b border-white/15 pb-9 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Link
-              href="/"
-              className="flex items-baseline gap-2.5 font-display text-lg font-semibold text-on-forest"
-            >
-              <span className="relative inline-flex h-6 w-6 flex-none rounded-[2px] bg-brass-bright">
-                <span className="absolute inset-1.5 rotate-[20deg] rounded-full border-[1.4px] border-forest-deep border-b-transparent border-r-transparent" />
-              </span>
-              {site.name}
+            <Link href="/" className="flex items-center" aria-label={site.name}>
+              <Image
+                src="/images/scholarly-logo-dark.png"
+                alt={site.name}
+                width={148}
+                height={40}
+                className="h-8 w-auto"
+              />
             </Link>
             <p className="mt-4 max-w-[40ch] text-sm">{site.footer.description}</p>
             {site.footer.descriptions?.map((paragraph) => (

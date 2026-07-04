@@ -1,5 +1,14 @@
+import {
+  ClipboardCheck,
+  GraduationCap,
+  MessageSquare,
+  Search,
+  Settings2,
+  Target,
+} from "lucide-react";
+import Image from "next/image";
+
 import { ContactPanel } from "@/components/contact/contact-panel";
-import { HeroMotif } from "@/components/home/hero-motif";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Section, SectionHead } from "@/components/ui/section";
@@ -10,14 +19,21 @@ import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata(homePage.seo.title, homePage.seo.description);
 
-const FEATURE_GLYPHS = ["◔", "◇", "◈", "◐", "◑", "◉"];
+const FEATURE_ICONS: Record<string, typeof Target> = {
+  insights: Target,
+  search: Search,
+  hub: Settings2,
+  school: GraduationCap,
+  forum: MessageSquare,
+  task_alt: ClipboardCheck,
+};
 
 export default function HomePage() {
   return (
     <main>
       <section className="py-20 md:py-24">
         <Container>
-          <div className="grid gap-16 md:grid-cols-[1.5fr_0.9fr] md:items-start">
+          <div className="grid gap-16 md:grid-cols-[1.1fr_1fr] md:items-stretch">
             <div>
               <Eyebrow>Strategy &amp; Research Consultancy</Eyebrow>
               <h1
@@ -36,26 +52,15 @@ export default function HomePage() {
                 </Button>
               </div>
             </div>
-            <aside className="rounded-[3px] border border-line bg-paper-raised p-6">
-              <HeroMotif />
-              <dl className="mt-4 grid gap-3 text-sm">
-                <div className="flex justify-between gap-4">
-                  <dt className="text-ink-soft">Engagements led</dt>
-                  <dd className="font-mono font-semibold text-forest-mid">120+</dd>
-                </div>
-                <div className="flex justify-between gap-4 border-t border-line pt-3">
-                  <dt className="text-ink-soft">Sectors served</dt>
-                  <dd className="text-right font-mono font-semibold text-forest-mid">
-                    Education · Mission-driven orgs
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4 border-t border-line pt-3">
-                  <dt className="text-ink-soft">Approach</dt>
-                  <dd className="text-right font-mono font-semibold text-forest-mid">
-                    Analysis → Plan → Execution
-                  </dd>
-                </div>
-              </dl>
+            <aside className="relative min-h-[420px] overflow-hidden rounded-[3px] border border-line bg-paper-raised">
+              <Image
+                src="/images/homepage.webp"
+                alt="Two consultants at a whiteboard turning a tangled problem into a clear, ordered path forward"
+                fill
+                priority
+                sizes="(min-width: 768px) 45vw, 100vw"
+                className="object-cover"
+              />
             </aside>
           </div>
         </Container>
@@ -68,21 +73,24 @@ export default function HomePage() {
           lede={homePage.features.description}
         />
         <div className="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
-          {homePage.features.items.map((item, index) => (
-            <article
-              key={item.title}
-              className={cn(
-                "flex flex-col gap-3.5 p-7",
-                index % 3 === 1 ? "bg-paper-raised" : "bg-paper",
-              )}
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong text-brass">
-                {FEATURE_GLYPHS[index % FEATURE_GLYPHS.length]}
-              </span>
-              <h3 className="font-display text-lg font-semibold">{item.title}</h3>
-              <p className="text-[14.5px] text-ink-soft">{item.description}</p>
-            </article>
-          ))}
+          {homePage.features.items.map((item, index) => {
+            const Icon = (item.icon && FEATURE_ICONS[item.icon]) || Target;
+            return (
+              <article
+                key={item.title}
+                className={cn(
+                  "flex flex-col gap-3.5 p-7",
+                  index % 3 === 1 ? "bg-paper-raised" : "bg-paper",
+                )}
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong text-brass">
+                  <Icon className="h-4 w-4" strokeWidth={1.75} />
+                </span>
+                <h3 className="font-display text-lg font-semibold">{item.title}</h3>
+                <p className="text-[14.5px] text-ink-soft">{item.description}</p>
+              </article>
+            );
+          })}
         </div>
       </Section>
 

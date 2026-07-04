@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -10,13 +11,17 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-line bg-paper">
       <div className="mx-auto flex w-full max-w-[1180px] flex-wrap items-center justify-between gap-6 px-6 py-5 md:px-8">
-        <Link href="/" className="flex items-baseline gap-2.5 font-display text-lg font-semibold">
-          <span className="relative inline-flex h-6 w-6 flex-none rounded-[2px] bg-forest">
-            <span className="absolute inset-1.5 rotate-[20deg] rounded-full border-[1.4px] border-brass-bright border-b-transparent border-r-transparent" />
-          </span>
-          {site.name}
+        <Link href="/" className="flex items-center" aria-label={site.name}>
+          <Image
+            src="/images/scholarly-logo-light.png"
+            alt={site.name}
+            width={148}
+            height={40}
+            priority
+            className="h-8 w-auto md:h-9"
+          />
         </Link>
         <nav aria-label="Primary navigation">
           <ul className="flex flex-wrap gap-7 text-sm">
