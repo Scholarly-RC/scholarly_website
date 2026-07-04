@@ -1,51 +1,36 @@
 {
-	"name": "nuxt-app",
-	"private": true,
-	"type": "module",
-	"scripts": {
-		"build": "nuxt build",
-		"dev": "nuxt dev",
-		"start": "node .output/server/index.mjs",
-		"generate": "nuxt generate",
-		"preview": "nuxt preview",
-		"postinstall": "nuxt prepare",
-		"lint": "biome lint .",
-		"format": "biome format --write ."
-	},
-	"dependencies": {
-		"@langchain/core": "^0.3.42",
-		"@langchain/nomic": "^0.1.0",
-		"@langchain/openai": "^0.4.4",
-		"@langchain/qdrant": "^0.1.1",
-		"@nuxt/fonts": "^0.10.3",
-		"@nuxtjs/color-mode": "^3.5.2",
-		"@nuxtjs/robots": "^5.2.6",
-		"@nuxtjs/sitemap": "^7.2.7",
-		"@nuxtjs/tailwindcss": "^6.13.1",
-		"@pinia/nuxt": "^0.10.1",
-		"@vee-validate/nuxt": "^4.15.0",
-		"@vee-validate/zod": "^4.15.0",
-		"@vueuse/core": "^13.9.0",
-		"class-variance-authority": "^0.7.1",
-		"clsx": "^2.1.1",
-		"dayjs-nuxt": "^2.1.11",
-		"dompurify": "^3.2.4",
-		"embla-carousel-vue": "^8.6.0",
-		"jsdom": "^26.0.0",
-		"langchain": "^0.3.19",
-		"lucide-vue-next": "^0.545.0",
-		"motion-v": "^1.7.2",
-		"nuxt": "^3.15.4",
-		"nuxt-swiper": "^2.0.0",
-		"pinia": "^3.0.1",
-		"reka-ui": "^2.5.1",
-		"shadcn-nuxt": "^2.3.1",
-		"tailwind-merge": "^3.3.1",
-		"vue": "latest",
-		"vue-router": "latest",
-		"zod": "^3.24.2"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "^2.2.6"
-	}
+  "name": "scholarly-next-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "next": "^16.1.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.3.1",
+    "zod": "^4.1.12",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.6",
+    "@types/node": "^24.6.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "autoprefixer": "^10.4.21",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.3"
+  }
 }
