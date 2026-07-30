@@ -1,5 +1,7 @@
 # Next.js build outputs
 .next
+.open-next
+.wrangler
 out
 dist
 
@@ -19,6 +21,7 @@ tsconfig.tsbuildinfo
 # Local env files
 .env
 .env.*
+.dev.vars
 !.env.example
 
 opencode.json
