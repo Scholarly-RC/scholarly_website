@@ -41,7 +41,7 @@ export default function HomePage() {
                 {homePage.hero.title}
               </h1>
               <p className="mt-6 max-w-[54ch] text-lg text-ink-soft">{homePage.hero.description}</p>
-              <div className="mt-9 flex flex-wrap gap-3.5">
+              <div className="mt-9 hidden flex-wrap gap-3.5 md:flex">
                 <Button asChild size="lg">
                   <a href={homePage.hero.primaryCta.href}>{homePage.hero.primaryCta.label} →</a>
                 </Button>
@@ -50,7 +50,7 @@ export default function HomePage() {
                 </Button>
               </div>
             </div>
-            <aside className="relative min-h-[420px] overflow-hidden rounded-[3px] border border-line bg-paper-raised">
+            <aside className="relative aspect-[4/3] overflow-hidden rounded-[3px] border border-line bg-paper-raised md:min-h-[420px] md:aspect-auto">
               <Image
                 src="/images/homepage.webp"
                 alt="Two consultants at a whiteboard turning a tangled problem into a clear, ordered path forward"
@@ -60,6 +60,14 @@ export default function HomePage() {
                 className="object-cover"
               />
             </aside>
+            <div className="flex flex-wrap gap-3.5 md:hidden">
+              <Button asChild size="lg">
+                <a href={homePage.hero.primaryCta.href}>{homePage.hero.primaryCta.label} →</a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={homePage.hero.secondaryCta.href}>{homePage.hero.secondaryCta.label}</a>
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

@@ -55,6 +55,33 @@ export function SiteFooter() {
               {site.footer.address.map((line) => (
                 <li key={line}>{line}</li>
               ))}
+              <li className="pt-3">
+                <a
+                  href={site.footer.facebookUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass-bright focus-visible:ring-offset-4 focus-visible:ring-offset-forest-deep"
+                >
+                  <span className="flex size-10 items-center justify-center rounded-full bg-brass-bright text-forest-deep transition-transform duration-200 group-hover:scale-105">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="size-5"
+                    >
+                      <path d="M13.5 21v-8h2.75l.41-3.12H13.5V7.89c0-.9.25-1.51 1.55-1.51h1.66V3.59A22.25 22.25 0 0 0 14.3 3.5c-2.38 0-4.01 1.45-4.01 4.11v2.27H7.6V13h2.69v8h3.21Z" />
+                    </svg>
+                  </span>
+                  <span className="flex flex-col text-left leading-tight">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-brass-bright">
+                      Message us
+                    </span>
+                    <span className="mt-1 text-sm text-on-forest transition-colors group-hover:text-brass-bright">
+                      Facebook
+                    </span>
+                  </span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>

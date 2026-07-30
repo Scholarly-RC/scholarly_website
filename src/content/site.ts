@@ -18,8 +18,9 @@ export const site = {
     addressTitle: "Address",
     address: ["Alim Street, Kidapawan City"],
     contactTitle: "Contact Info",
-    email: "support@scholarlyconsulting.co",
+    email: "scholarlyresearchandconsulting@gmail.com",
     phone: "+63 938 342 9447",
+    facebookUrl: "https://www.facebook.com/people/Scholarly-Impact-Consulting-Co/61557278528125/",
   },
   contactSection: {
     id: "contact",
