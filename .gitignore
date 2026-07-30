@@ -12,6 +12,7 @@ logs
 
 # Misc
 .DS_Store
+tsconfig.tsbuildinfo
 .fleet
 .idea
 
