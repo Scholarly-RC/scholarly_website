@@ -2,14 +2,12 @@ import type { Seo } from "@/content/types";
 
 export const resourcesPage: {
   seo: Seo;
-  hero: { title: string; description: string; images?: string[] };
-  orderCta?: { label: string; icon: string; href: string };
-  books: {
+  hero: { title: string; description: string };
+  publications: {
     title: string;
-    author?: string;
-    description?: string;
-    infoHtml?: string;
-    orderUrl?: string;
+    author: string;
+    image: string;
+    alt: string;
   }[];
 } = {
   seo: {
@@ -18,40 +16,34 @@ export const resourcesPage: {
       "Explore Scholarly Impact Consulting Co.'s curated selection of books and resources designed to empower professionals, entrepreneurs, and researchers with data-driven strategies and industry expertise.",
   },
   hero: {
-    title: "Resources for thoughtful practitioners and growing teams.",
+    title: "Resources",
     description:
-      "This page features selected books and reference materials that align with our focus on strategy, operations, research, and professional growth.",
-    images: ["/images/resources/hero-1.webp", "/images/resources/hero-2.webp"],
+      "Explore practical publications for workplace readiness, quantitative research, statistics, and research design.",
   },
-  orderCta: {
-    label: "Request a Recommendation",
-    icon: "shopping_bag",
-    href: "/#contact",
-  },
-  books: [
+  publications: [
     {
-      title: "Good Strategy Bad Strategy",
-      author: "Richard Rumelt",
-      description:
-        "A useful guide for understanding the difference between vague ambition and real strategic thinking.",
-      infoHtml:
-        "<p><strong>Why it matters:</strong> This book is especially useful for leaders who need to diagnose difficult situations and focus on what actually moves the work forward.</p>",
+      title: "Navigating the Workplace",
+      author: "Dr. Blenn B. Nimer and Dr. Klemm Ryan Z. Bernabe",
+      image: "/images/resources/resource-1.webp",
+      alt: "Cover of Navigating the Workplace: A Guide to a Meaningful Internship Experience",
     },
     {
-      title: "Thinking, Fast and Slow",
-      author: "Daniel Kahneman",
-      description:
-        "A foundational resource on judgment, bias, and decision-making under uncertainty.",
-      infoHtml:
-        "<p><strong>Why it matters:</strong> Teams making high-stakes decisions benefit from understanding how judgment works and where it can break down.</p>",
+      title: "The Story Behind the Numbers",
+      author: "Dr. Blenn B. Nimer",
+      image: "/images/resources/resource-2.webp",
+      alt: "Cover of The Story Behind the Numbers: A Quantitative Research Workbook",
     },
     {
-      title: "The Goal",
-      author: "Eliyahu M. Goldratt",
-      description:
-        "A practical, systems-oriented way to think about constraints, flow, and operational performance.",
-      infoHtml:
-        "<p><strong>Why it matters:</strong> This is a useful introduction for teams trying to improve delivery and identify what is actually limiting performance.</p>",
+      title: "Statistics with Computer Application",
+      author: "Dr. Blenn B. Nimer",
+      image: "/images/resources/resource-3.webp",
+      alt: "Cover of Statistics with Computer Application",
+    },
+    {
+      title: "Methods of Research",
+      author: "Dr. Blenn B. Nimer",
+      image: "/images/resources/resource-4.webp",
+      alt: "Cover of Methods of Research",
     },
   ],
 };

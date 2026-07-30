@@ -23,70 +23,36 @@ export const careersPage: {
       "Join Scholarly Impact Consulting Co. and be part of a team dedicated to providing innovative, data-driven solutions. Explore career opportunities and grow with us.",
   },
   hero: {
-    title: "Join a team that values clarity, rigor, and practical problem-solving.",
+    title: "Join the Scholarly team.",
     description:
-      "We are interested in people who think carefully, communicate clearly, and can help move meaningful work forward across research, strategy, and operations.",
+      "We are passionate about solving complex challenges with data-driven innovation. Our collaborative and dynamic environment helps talented people thrive, grow, and make an impact.",
   },
   perks: [
     {
-      title: "Flexible Work",
-      description: "We support focused, accountable work with room for healthy flexibility.",
+      title: "Competitive Compensation",
+      description:
+        "We value your skills and expertise and offer a salary that reflects your contributions.",
       icon: "workspace_premium",
-    },
-    {
-      title: "Meaningful Projects",
-      description: "Our work is designed to solve real operational and strategic problems.",
-      icon: "work_history",
     },
     {
       title: "Professional Growth",
       description:
-        "Team members are encouraged to deepen their craft and expand their responsibilities over time.",
+        "Access mentorship, training programmes, and opportunities for career advancement.",
+      icon: "work_history",
+    },
+    {
+      title: "Flexible Work Arrangements",
+      description: "We support work-life balance with hybrid and remote work options.",
       icon: "trending_up",
     },
   ],
-  openings: [
-    {
-      title: "Consulting Associate",
-      summary:
-        "Support research, documentation, coordination, and project delivery across client engagements.",
-    },
-    {
-      title: "Research and Strategy Analyst",
-      summary:
-        "Help structure analysis, synthesize findings, and support planning work for organizational clients.",
-    },
-  ],
+  openings: [],
   perksSection: {
     title: "Perks and Benefits",
   },
   openingsSection: {
-    title: "Current Openings",
-    description:
-      "We welcome applicants who are comfortable with structured work, strong writing, and collaborative problem-solving.",
-    items: [
-      {
-        title: "Consulting Associate",
-        postedRelative: "Recently posted",
-        qualifications: [
-          "Strong written communication and attention to detail",
-          "Comfort working across research, operations, and project coordination tasks",
-          "Ability to synthesize information into clear recommendations",
-        ],
-        instruction:
-          "Send your resume and a short note describing your interest through the contact form.",
-      },
-      {
-        title: "Research and Strategy Analyst",
-        postedRelative: "Recently posted",
-        qualifications: [
-          "Experience with research, analysis, or advisory work",
-          "Ability to structure ambiguous problems and communicate findings clearly",
-          "Comfort supporting planning and evaluation work with multiple stakeholders",
-        ],
-        instruction:
-          "Use the contact form to request application instructions and include your current resume.",
-      },
-    ],
+    title: "Opportunities",
+    description: "Visit this page for current job opportunities at Scholarly.",
+    items: [],
   },
 };

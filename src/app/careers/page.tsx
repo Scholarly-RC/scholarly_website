@@ -23,19 +23,21 @@ export default function CareersPage() {
         </Section>
       ) : null}
 
-      <Section tone="raised">
-        <SectionHead eyebrow="Roles" title="Role Snapshot" />
-        <div className="grid gap-4">
-          {careersPage.openings.map((opening) => (
-            <Card key={opening.title}>
-              <h3 className="font-display text-lg font-semibold">{opening.title}</h3>
-              <p className="mt-1.5 text-[14.5px] text-ink-soft">{opening.summary}</p>
-            </Card>
-          ))}
-        </div>
-      </Section>
+      {careersPage.openings.length ? (
+        <Section tone="raised">
+          <SectionHead eyebrow="Roles" title="Role Snapshot" />
+          <div className="grid gap-4">
+            {careersPage.openings.map((opening) => (
+              <Card key={opening.title}>
+                <h3 className="font-display text-lg font-semibold">{opening.title}</h3>
+                <p className="mt-1.5 text-[14.5px] text-ink-soft">{opening.summary}</p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
-      {careersPage.openingsSection ? (
+      {careersPage.openingsSection?.items.length ? (
         <Section>
           <SectionHead
             eyebrow="Apply"

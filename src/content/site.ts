@@ -13,25 +13,25 @@ export const site = {
   ] satisfies LinkItem[],
   footer: {
     description:
-      "Scholarly Impact Consulting Co. helps organizations make better decisions through disciplined analysis, practical strategy, and implementation support.",
+      "Scholarly Impact Consulting Co. delivers data-driven, innovative solutions and strategic expert guidance that drive organisational growth.",
     descriptions: [],
     addressTitle: "Address",
-    address: ["Metro Manila, Philippines"],
+    address: ["Alim Street, Kidapawan City"],
     contactTitle: "Contact Info",
-    email: "hello@scholarlyconsulting.co",
-    phone: "+63 000 000 0000",
+    email: "support@scholarlyconsulting.co",
+    phone: "+63 938 342 9447",
   },
   contactSection: {
     id: "contact",
     title: "Contact Us",
     description:
-      "Tell us about your organization, your current challenge, and the kind of support you need. We will follow up with a practical next step.",
+      "Get in touch to learn how our tailored, data-driven solutions can help your business grow, improve efficiency, and solve complex challenges.",
     ctaLabel: "Send Us a Message",
   },
   seo: {
     defaultTitle: "Scholarly Impact Consulting Co.",
     defaultDescription:
-      "Innovative, data-driven consulting for research, strategy, operations, and organizational growth.",
+      "Data-driven consulting and expert guidance for sustainable organisational growth.",
     ogImage: "/images/og-default.jpg",
   },
 };

@@ -1,3 +1,5 @@
+import { Pin } from "lucide-react";
+
 import { PageShell } from "@/components/layout/page-shell";
 import { Card } from "@/components/ui/card";
 import { Section, SectionHead } from "@/components/ui/section";
@@ -15,35 +17,19 @@ export default function ServicesPage() {
           title={servicesPage.intro.title}
           lede={servicesPage.intro.description}
         />
-        <div className="grid gap-5">
-          {servicesPage.services.map((service) => (
-            <Card key={service.slug} className="md:grid md:grid-cols-[1fr_2fr] md:gap-8">
-              <h3 className="font-display text-xl font-semibold">{service.title}</h3>
-              <div className="mt-3 grid gap-3 md:mt-0">
-                <p className="font-semibold text-ink">{service.summary}</p>
-                {service.body.map((paragraph) => (
-                  <p key={paragraph} className="text-[14.5px] text-ink-soft">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      {servicesPage.categories?.length ? (
-        <Section tone="raised">
-          <SectionHead eyebrow="Specialties" title="Service Categories" />
+        {servicesPage.categories?.length ? (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {servicesPage.categories.map((category) => (
               <Card key={category.name}>
-                <span
-                  className="mb-3 inline-flex h-2.5 w-2.5 rounded-full"
-                  style={{ background: category.color }}
-                  aria-hidden="true"
-                />
-                <h3 className="font-display text-lg font-semibold">{category.name}</h3>
+                <div className="flex items-start gap-2.5">
+                  <Pin
+                    className="mt-1 h-4 w-4 shrink-0"
+                    strokeWidth={1.75}
+                    style={{ color: category.color }}
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-display text-lg font-semibold">{category.name}</h3>
+                </div>
                 <ul className="mt-3 grid gap-2 text-[14.5px] text-ink-soft">
                   {category.items.map((item) => (
                     <li key={item.name} className="flex gap-2">
@@ -55,8 +41,8 @@ export default function ServicesPage() {
               </Card>
             ))}
           </div>
-        </Section>
-      ) : null}
+        ) : null}
+      </Section>
     </PageShell>
   );
 }

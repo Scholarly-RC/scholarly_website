@@ -9,7 +9,13 @@ export const aboutPage: {
     description?: string;
     foundersSectionTitle?: string;
     membersSectionTitle?: string;
-    members: { name: string; role: string; image?: string; bioHtml?: string }[];
+    members: {
+      name: string;
+      role: string;
+      description?: string[];
+      image?: string;
+      bioHtml?: string;
+    }[];
   };
   faq: { title: string; items: { question: string; answer: string }[] };
 } = {
@@ -19,32 +25,64 @@ export const aboutPage: {
       "At Scholarly Impact Consulting Co., we empower organizations to innovate and excel. As a trusted partner, we deliver data-driven solutions and expert guidance to drive organizational growth.",
   },
   hero: {
-    title: "A consulting partner built for thoughtful, high-stakes work.",
+    title: "Empower. Innovate. Excel.",
     description:
-      "Scholarly Impact Consulting Co. exists to help organizations navigate complexity with discipline, clarity, and measurable progress. We bring together analysis, planning, and implementation support to help clients make strong decisions and follow through well.",
+      "Our mission is to be a trusted partner, delivering data-driven and innovative solutions and providing strategic, expert guidance that drives organisational growth.",
     images: ["/images/about/hero-1.webp", "/images/about/hero-2.webp"],
   },
   founder: {
-    name: "Founder Profile",
-    role: "Founder and Lead Consultant",
+    name: "Dr. Blenn B. Nimer",
+    role: "Founder & Managing Partner",
     bio: [
-      "Scholarly was founded to bridge the gap between strategic advice and practical delivery. Too often, organizations receive recommendations that are polished but difficult to implement. Our approach is different: we focus on decisions, systems, and next steps that teams can actually use.",
-      "We believe good consulting should reduce noise, improve judgment, and create momentum. That means listening carefully, understanding context, and offering guidance that is both rigorous and realistic.",
+      "Dr. Nimer holds a PhD in Organisational Studies and a PhD in Development Research & Administration, both with Academic Excellence Awards; a Doctor of Business Management (Cum Laude); a Master of Business Administration; and a Bachelor of Arts in Political Science (Magna Cum Laude).",
+      "His experience includes roles as Director for Research, Planning, Innovation, and Development and Editor-in-Chief. His expertise spans organisational development, research methodologies, and strategic planning, including consultancy work with national government agencies, local governments, and private companies.",
+      "An internationally recognised scholar and review-committee member, Dr. Nimer has presented research at international conferences and authored copyrighted works and books. He leads Scholarly with a commitment to excellence, innovation, and transformative consulting that helps clients achieve their highest potential.",
     ],
     bioHtml:
-      "<p>Scholarly was founded to bridge the gap between strategic advice and practical delivery.</p><p>We focus on work that helps organizations think clearly, act decisively, and execute with confidence.</p>",
+      "<p>Dr. Nimer is an internationally recognised scholar, experienced consultant, and author.</p><p>He leads Scholarly with a commitment to excellence, innovation, and transformative consulting.</p>",
+    image: "/images/team/nimer.webp",
   },
   team: {
     title: "Our Team",
     description:
-      "Our team brings together complementary strengths in research, operations, planning, communication, and project execution.",
-    foundersSectionTitle: "Leadership",
-    membersSectionTitle: "Core Team",
+      "Scholarly is led by experienced professionals with expertise across operations, finance, human resources, and technology.",
     members: [
-      { name: "Research Lead", role: "Research and Insights" },
-      { name: "Operations Advisor", role: "Process and Delivery" },
-      { name: "Strategy Associate", role: "Planning and Coordination" },
-      { name: "Communications Specialist", role: "Content and Stakeholder Support" },
+      {
+        name: "Lovely Joy E. Agudera, CPA, MBA",
+        role: "Partner & Head of Operations",
+        description: [
+          "Lovely Joy E. Agudera, CPA, MBA, is a results-oriented finance professional committed to excellence. Her career foundation includes rigorous auditing at an accounting firm, where she mastered financial reporting and risk assessment. Her outstanding performance as an Administrative Officer II at the Department of Education showcased her ability to effectively manage complex financial and administrative tasks.",
+          "As a Partner and the Head of Operations, she now leads strategic initiatives, driving growth and efficiency. She further extends her expertise as a Senior Financial and Accounting Consultant, providing expert advice on policy development and financial planning. Her dedication to financial transparency and best practices, coupled with her MBA credentials, positions her as a trusted leader in the industry.",
+        ],
+        image: "/images/team/agudera.webp",
+      },
+      {
+        name: "Daryn Mark D. Bonggo, MBA",
+        role: "Partner & Head of Finance",
+        description: [
+          "Daryn Mark D. Bonggo, MBA, is a results-driven finance professional passionate about optimizing financial performance and mitigating risk. Since 2018, he has been instrumental in enhancing banking operations and financial management, leading Current Account portfolios to achieve exceptional compliance and performance.",
+          "Beyond his banking role, as a Partner and the Head of Finance, he provides strategic financial consulting, empowering businesses to improve cash flow, ensure regulatory compliance, and achieve sustainable growth.",
+        ],
+        image: "/images/team/bonggo.webp",
+      },
+      {
+        name: "Nikki L. Nullada, MBA, CHRA",
+        role: "Senior HR Consultant",
+        description: [
+          "Nikki L. Nullada, MBA, CHRA, is a results-driven professional specializing in corporate compliance and human resources. Her comprehensive experience gained over five years in an accounting firm spans regulatory compliance, HR management, and operational efficiency.",
+          "As a Senior HR Consultant, she leverages this expertise to provide strategic guidance on people management, organizational policy, and tax compliance, directly impacting clients' success. Her commitment to continuous improvement and passion for empowering businesses through sustainable strategies ensures long-term operational excellence and compliance.",
+        ],
+        image: "/images/team/nullada.webp",
+      },
+      {
+        name: "Charles Andrew P. Barsubia",
+        role: "Full-Stack Developer",
+        description: [
+          "Charles Andrew P. Barsubia is a full-stack innovator bridging the gap between cutting-edge technology and user-centric design. With a Computer Science degree and hands-on industry experience, Charles now spearheads software development, driving projects forward by integrating AI for intelligent solutions.",
+          "His passion for crafting seamless, intuitive experiences fuels his commitment to continuous learning and pushing the boundaries of what's possible.",
+        ],
+        image: "/images/team/barsubia.webp",
+      },
     ],
   },
   faq: {
@@ -53,22 +91,22 @@ export const aboutPage: {
       {
         question: "What kinds of organizations do you work with?",
         answer:
-          "We work with institutions, leadership teams, and mission-driven organizations that need structured support for planning, research, operations, and execution.",
+          "We work with businesses across technology, finance, healthcare, retail, and more. Our adaptable, data-driven approach is tailored to each sector's unique needs.",
       },
       {
-        question: "Do you work on one-time projects or ongoing advisory engagements?",
+        question: "How does your consulting process work?",
         answer:
-          "Both. Some clients engage us for a clearly defined project, while others need steady advisory support over a longer period.",
+          "We begin with a comprehensive analysis of your business challenges and goals, then develop tailored strategies, implement data-driven solutions, and provide ongoing support for measurable success.",
       },
       {
-        question: "How do you approach a new engagement?",
+        question: "Can small businesses benefit from your services?",
         answer:
-          "We begin by clarifying the decision, challenge, or outcome that matters most. From there, we define scope, gather relevant information, and structure the work around practical deliverables.",
+          "Absolutely. We offer customised solutions for businesses of all sizes, helping startups and small enterprises optimise operations, improve decision-making, and scale effectively.",
       },
       {
-        question: "Can you support implementation as well as planning?",
+        question: "What services do you offer?",
         answer:
-          "Yes. We aim to support not just strategy development but also the coordination and follow-through needed to make that strategy useful.",
+          "Our services cover business and management consulting, research administration, professional development, accounting and auditing, and IT solutions.",
       },
     ],
   },

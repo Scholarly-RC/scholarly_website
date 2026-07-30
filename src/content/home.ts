@@ -19,77 +19,58 @@ export const homePage: {
   seo: {
     title: "Scholarly Impact Consulting Co. | Innovative, Data-Driven Solutions",
     description:
-      "Scholarly Impact Consulting Co. is a team of consultants dedicated to providing innovative, data-driven solutions to complex problems. We help businesses of all sizes achieve their goals.",
+      "Scholarly Impact Consulting Co. provides expert, data-driven consulting services that solve complex challenges and support sustainable business success.",
     keywords: ["consulting", "strategy", "research", "operations", "organizational development"],
   },
   hero: {
-    title: "Innovative, data-driven support for organizations that need clarity and momentum.",
+    title: "Empowering businesses with data-driven solutions.",
     description:
-      "Scholarly Impact Consulting Co. partners with teams that are navigating change, growth, and complexity. We combine structured analysis with practical execution support so decisions turn into measurable progress.",
+      "We provide expert consulting services designed to solve complex challenges with precision and insight. Our tailored, data-driven strategies help businesses of all sizes optimise operations, drive innovation, and achieve sustainable success.",
     primaryCta: { label: "See Our Services", href: "/services" },
     secondaryCta: { label: "Contact Us", href: "#contact" },
   },
   features: {
-    title: "How We Create Value",
+    title: "Tailored solutions for lasting impact.",
     description:
-      "Our work is built around practical outcomes: sharper strategy, stronger delivery, and better organizational alignment.",
+      "At Scholarly, we combine expertise, innovation, and data-driven strategies to deliver solutions that drive measurable results. Partner with us to turn challenges into opportunities.",
     items: [
       {
-        title: "Strategic Planning",
+        title: "Strategic Business Consulting",
         description:
-          "We help leadership teams translate broad priorities into actionable plans, operating decisions, and clear measures of success.",
+          "Gain a competitive edge with expert guidance on market positioning, operational efficiency, and long-term growth strategies.",
         icon: "insights",
       },
       {
-        title: "Research and Analysis",
+        title: "Data Analytics & Insights",
         description:
-          "We bring structure to information gathering, program review, and evidence-based decision-making for complex initiatives.",
+          "Leverage advanced analytics to transform raw data into actionable insights, enabling smarter business decisions.",
         icon: "search",
       },
       {
-        title: "Operational Support",
+        title: "Process Optimization",
         description:
-          "We work with teams to improve coordination, streamline processes, and support implementation without losing strategic focus.",
+          "Enhance efficiency and reduce costs by refining workflows, eliminating bottlenecks, and implementing industry best practices.",
         icon: "hub",
       },
       {
-        title: "Capacity Building",
+        title: "Technology Integration",
         description:
-          "We design learning, advisory, and professional development support that helps teams operate with more consistency and confidence.",
+          "Stay ahead of the curve by adopting cutting-edge technology solutions tailored to your unique business needs.",
         icon: "school",
       },
       {
-        title: "Stakeholder Communication",
+        title: "Financial & Performance Analysis",
         description:
-          "We help organizations frame complex work clearly for internal teams, partners, and decision-makers.",
+          "Improve financial health and operational effectiveness with in-depth assessments and data-backed recommendations.",
         icon: "forum",
       },
       {
-        title: "Project Delivery Discipline",
+        title: "Risk Management & Compliance",
         description:
-          "We support planning and execution rhythms that keep important initiatives moving without unnecessary complexity.",
+          "Safeguard your business with proactive risk assessments, compliance frameworks, and mitigation strategies.",
         icon: "task_alt",
       },
     ],
   },
-  testimonials: [
-    {
-      quote:
-        "Scholarly helped us bring order to a project that had grown too broad. Their approach was structured, practical, and immediately useful.",
-      name: "Program Director",
-      role: "Higher Education Organization",
-    },
-    {
-      quote:
-        "What stood out was their ability to turn analysis into action. We left with clearer priorities and a workable path forward.",
-      name: "Operations Lead",
-      role: "Mission-Driven Institution",
-    },
-    {
-      quote:
-        "They were thoughtful, rigorous, and easy to work with. The recommendations were grounded in reality, not theory.",
-      name: "Executive Sponsor",
-      role: "Consulting Client",
-    },
-  ],
+  testimonials: [],
 };

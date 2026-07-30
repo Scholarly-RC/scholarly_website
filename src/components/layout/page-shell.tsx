@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { ContactSection } from "@/components/contact/contact-section";
 import { Container } from "@/components/ui/container";
 
 export function PageShell({
@@ -28,6 +29,7 @@ export function PageShell({
         </Container>
       </section>
       {children}
+      <ContactSection />
     </main>
   );
 }
