@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ContactTrigger } from "@/components/contact/contact-dialog";
 import { site } from "@/content/site";
 
 export function SiteFooter() {
@@ -47,9 +48,13 @@ export function SiteFooter() {
             </h4>
             <ul className="grid gap-2 text-sm">
               <li>
-                <a href={`mailto:${site.footer.email}`} className="hover:text-on-forest">
+                <ContactTrigger
+                  variant="ghost"
+                  size="sm"
+                  className="h-auto justify-start rounded-sm px-0 py-0 text-left text-sm font-normal text-on-forest-soft hover:text-on-forest focus-visible:ring-brass-bright focus-visible:ring-offset-2 focus-visible:ring-offset-forest-deep"
+                >
                   {site.footer.email}
-                </a>
+                </ContactTrigger>
               </li>
               {site.footer.phone ? <li>{site.footer.phone}</li> : null}
               {site.footer.address.map((line) => (

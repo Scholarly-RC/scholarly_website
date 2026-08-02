@@ -15,7 +15,7 @@ This repository now contains the Next.js App Router version of the Scholarly mar
 - Multi-page marketing site
 - Local typed content instead of Directus
 - Temporary copy already in place
-- Contact API route scaffold in `src/app/api/contact/route.ts`
+- First-party contact modal backed by `src/app/api/contact/route.ts` and Resend
 - Images can be added later under `public/images`
 
 ## Development
@@ -33,6 +33,18 @@ The app runs locally at `http://localhost:3000`.
 pnpm build
 pnpm start
 ```
+
+## Contact form setup
+
+Copy `.env.example` to `.env.development` for local development and provide a Resend API key.
+Production deployments need the same values configured as Cloudflare runtime variables/secrets:
+
+- `RESEND_API_KEY`: Resend API secret
+- `RESEND_FROM_EMAIL`: a sender on a verified domain, such as `contact@scholarlyconsulting.co`
+- `CONTACT_RECIPIENT_EMAIL`: the inbox that should receive submissions
+
+The production deploy script preserves variables configured in Cloudflare. Verify the sender domain
+in Resend before testing real delivery.
 
 ## Structure
 

@@ -1,10 +1,6 @@
-import { Button } from "@/components/ui/button";
+import { ContactTrigger } from "@/components/contact/contact-dialog";
 import { site } from "@/content/site";
 
 export function ContactPanel() {
-  return (
-    <Button asChild size="lg">
-      <a href={`mailto:${site.footer.email}`}>{site.contactSection.ctaLabel}</a>
-    </Button>
-  );
+  return <ContactTrigger size="lg">{site.contactSection.ctaLabel}</ContactTrigger>;
 }

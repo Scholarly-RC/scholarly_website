@@ -8,7 +8,9 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 
+import { ContactTrigger } from "@/components/contact/contact-dialog";
 import { ContactSection } from "@/components/contact/contact-section";
+import { FacebookPageFeed } from "@/components/social/facebook-page-feed";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Section, SectionHead } from "@/components/ui/section";
@@ -45,9 +47,9 @@ export default function HomePage() {
                 <Button asChild size="lg">
                   <a href={homePage.hero.primaryCta.href}>{homePage.hero.primaryCta.label} →</a>
                 </Button>
-                <Button asChild size="lg" variant="outline">
-                  <a href={homePage.hero.secondaryCta.href}>{homePage.hero.secondaryCta.label}</a>
-                </Button>
+                <ContactTrigger size="lg" variant="outline">
+                  {homePage.hero.secondaryCta.label}
+                </ContactTrigger>
               </div>
             </div>
             <aside className="relative aspect-[4/3] overflow-hidden rounded-[3px] border border-line bg-paper-raised md:min-h-[420px] md:aspect-auto">
@@ -64,9 +66,9 @@ export default function HomePage() {
               <Button asChild size="lg">
                 <a href={homePage.hero.primaryCta.href}>{homePage.hero.primaryCta.label} →</a>
               </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={homePage.hero.secondaryCta.href}>{homePage.hero.secondaryCta.label}</a>
-              </Button>
+              <ContactTrigger size="lg" variant="outline">
+                {homePage.hero.secondaryCta.label}
+              </ContactTrigger>
             </div>
           </div>
         </Container>
@@ -120,6 +122,24 @@ export default function HomePage() {
           </div>
         </Section>
       ) : null}
+
+      <Section tone="raised">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-start lg:justify-between lg:gap-16">
+          <div className="max-w-md">
+            <Eyebrow>Latest Updates</Eyebrow>
+            <h2
+              className="mt-2 font-display text-3xl font-medium md:text-4xl"
+              style={{ textWrap: "balance" }}
+            >
+              What&apos;s happening at Scholarly.
+            </h2>
+            <p className="mt-4 max-w-[42ch] text-[15.5px] text-ink-soft">
+              Follow our latest announcements, insights, and updates from the team.
+            </p>
+          </div>
+          <FacebookPageFeed />
+        </div>
+      </Section>
 
       <ContactSection />
     </main>

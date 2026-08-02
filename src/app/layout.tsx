@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { ContactDialogProvider } from "@/components/contact/contact-dialog";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { site } from "@/content/site";
@@ -37,9 +38,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body className="font-sans">
-        <SiteHeader />
-        {children}
-        <SiteFooter />
+        <ContactDialogProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </ContactDialogProvider>
       </body>
     </html>
   );

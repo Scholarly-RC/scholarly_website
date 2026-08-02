@@ -20,7 +20,7 @@ export const site = {
     contactTitle: "Contact Info",
     email: "scholarlyresearchandconsulting@gmail.com",
     phone: "+63 938 342 9447",
-    facebookUrl: "https://www.facebook.com/people/Scholarly-Impact-Consulting-Co/61557278528125/",
+    facebookUrl: process.env.NEXT_PUBLIC_FACEBOOK_PAGE_URL ?? "",
   },
   contactSection: {
     id: "contact",
