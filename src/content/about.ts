@@ -25,7 +25,7 @@ export const aboutPage: {
       "At Scholarly Impact Consulting Co., we empower organizations to innovate and excel. As a trusted partner, we deliver data-driven solutions and expert guidance to drive organizational growth.",
   },
   hero: {
-    title: "Empower. Innovate. Excel.",
+    title: "We build. We lead. We deliver.",
     description:
       "Our mission is to be a trusted partner, delivering data-driven and innovative solutions and providing strategic, expert guidance that drives organisational growth.",
     images: ["/images/about/hero-1.webp", "/images/about/hero-2.webp"],

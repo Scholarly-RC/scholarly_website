@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Source_Serif_4, Work_Sans } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -15,7 +15,7 @@ const serif = Source_Serif_4({
   style: ["normal", "italic"],
 });
 
-const sans = Work_Sans({
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   weight: ["400", "500", "600"],
