@@ -88,8 +88,8 @@ export default function AboutPage() {
       <Section>
         <SectionHead eyebrow="FAQ" title={aboutPage.faq.title} />
         <div className="divide-y divide-line border-y border-line">
-          {aboutPage.faq.items.map((item, index) => (
-            <details key={item.question} open={index === 0} className="group">
+          {aboutPage.faq.items.map((item) => (
+            <details key={item.question} className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold transition-colors hover:text-brass focus-visible:outline-none focus-visible:text-brass md:py-7">
                 <span>{item.question}</span>
                 <ChevronDown

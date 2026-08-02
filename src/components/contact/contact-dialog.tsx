@@ -321,10 +321,7 @@ export function ContactDialogProvider({ children }: { children: ReactNode }) {
                 />
               </div>
 
-              <div className="flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-ink-soft">
-                  Required fields are marked with an asterisk.
-                </p>
+              <div className="flex justify-center border-t border-line pt-5">
                 <Button type="submit" size="lg" disabled={isSubmitting}>
                   {isSubmitting ? "Sending…" : "Send message"}
                 </Button>

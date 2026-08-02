@@ -123,22 +123,13 @@ export default function HomePage() {
         </Section>
       ) : null}
 
-      <Section tone="raised">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-start lg:justify-between lg:gap-16">
-          <div className="max-w-md">
-            <Eyebrow>Latest Updates</Eyebrow>
-            <h2
-              className="mt-2 font-display text-3xl font-medium md:text-4xl"
-              style={{ textWrap: "balance" }}
-            >
-              What&apos;s happening at Scholarly.
-            </h2>
-            <p className="mt-4 max-w-[42ch] text-[15.5px] text-ink-soft">
-              Follow our latest announcements, insights, and updates from the team.
-            </p>
-          </div>
-          <FacebookPageFeed />
-        </div>
+      <Section>
+        <SectionHead
+          eyebrow="Latest Updates"
+          title="What's happening at Scholarly."
+          lede="Follow our latest announcements, insights, and updates from the team."
+        />
+        <FacebookPageFeed />
       </Section>
 
       <ContactSection />
